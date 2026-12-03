@@ -107,5 +107,7 @@ entry_points:
 CHAP relies on Docker to run models defined in non-python programming languages (i.e. R), you thus need Docker installed to run your model successfully through CHAP. Please see the chap-core documentation for help in succeeding with this.  
 After you have installed chap-core (see here for installation instructions: https://github.com/dhis2-chap/chap-core), it should be possible to run the minimalist model through CHAP as follows (remember to replace '/path/to/your/model/directory' with your local path):
 ```
-chap evaluate --model-name /path/to/your/model/directory --dataset-name ISIMIP_dengue_harmonized --dataset-country brazil --report-filename report.pdf
+chap eval --model-name /path/to/your/model/directory --dataset-csv https://raw.githubusercontent.com/dhis2-chap/chap-core/master/example_data/laos_subset.csv --output-file eval.nc --plot
 ```
+
+This writes the evaluation results to `eval.nc` and a plot to `eval.html`. The example dataset is monthly data for a few provinces in Laos; use your own CSV in the Chap data format to evaluate on other data.
